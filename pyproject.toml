@@ -1,0 +1,56 @@
+[tool.poetry]
+name = "mattilda"
+version = "0.1.0"
+description = "A production-ready FastAPI backend system"
+authors = ["Junie <junie@jetbrains.com>"]
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.110.0"
+uvicorn = {extras = ["standard"], version = "^0.27.1"}
+sqlalchemy = "^2.0.28"
+asyncpg = "^0.29.0"
+psycopg2-binary = "^2.9.9"
+alembic = "^1.13.1"
+pydantic-settings = "^2.2.1"
+python-dotenv = "^1.0.1"
+redis = "^5.0.3"
+httpx = "^0.27.0"
+loguru = "^0.7.2"
+structlog = "^24.1.0"
+prometheus-client = "^0.20.0"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+bcrypt = "4.0.1"
+python-multipart = "^0.0.22"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.1.1"
+pytest-asyncio = "^0.23.5"
+factory-boy = "^3.3.0"
+black = "^24.2.0"
+isort = "^5.13.2"
+ruff = "^0.3.2"
+mypy = "^1.9.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+
+[tool.ruff]
+select = ["E", "F", "I"]
+fix = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
